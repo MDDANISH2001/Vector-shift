@@ -147,29 +147,44 @@ export const BaseNode = ({ id, data, config }) => {
       {/* Render dynamic variable handles */}
       {dynamicVariables.map((variable, index) => {
         const topPosition = `${((index + 1) * 100) / (dynamicVariables.length + 1)}%`;
+        const handleId = `${id}-${variable}`;
+
         return (
-          <Handle
-            key={`var-${variable}`}
-            type="target"
-            position={Position.Left}
-            id={`${id}-${variable}`}
+          <div
+            key={`var-wrapper-${variable}`}
             style={{
+              position: "absolute",
+              left: 0,
               top: topPosition,
-              background: '#3b82f6',
-              border: '2px solid #fff',
+              transform: "translateY(-50%)",
             }}
-            className="w-3 h-3"
           >
-            {/* Variable label inside handle tooltip */}
+            {/* Variable label - positioned as sibling, not child */}
             <div
-              className="absolute left-[-70px] top-1/2 -translate-y-1/2 px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded whitespace-nowrap pointer-events-none"
+              className="absolute left-[-70px] top-1/2 -translate-y-1/2 px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded whitespace-nowrap pointer-events-none z-10"
               style={{
-                boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
+                boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
               }}
             >
               {variable}
             </div>
-          </Handle>
+
+            {/* Handle must be self-closing with NO children */}
+            <Handle
+              type="target"
+              position={Position.Left}
+              id={handleId}
+              style={{
+                position: "relative",
+                left: 0,
+                top: 0,
+                transform: "none",
+                background: "#3b82f6",
+                border: "2px solid #fff",
+              }}
+              className="w-3 h-3"
+            />
+          </div>
         );
       })}
 
@@ -179,7 +194,7 @@ export const BaseNode = ({ id, data, config }) => {
       >
         {config.icon && (
           <span className="text-base">
-            {typeof config.icon === 'string' ? config.icon : <config.icon />}
+            {typeof config.icon === "string" ? config.icon : <config.icon />}
           </span>
         )}
         <span className="flex-1">{config.label}</span>
